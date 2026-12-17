@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Live%20Demo-shieldfiinsurance.netlify.app-16a34a?style=flat-square" alt="Live Demo" />
   <img src="https://img.shields.io/badge/Network-Ethereum%20Sepolia-2563eb?style=flat-square" alt="Ethereum Sepolia" />
   <img src="https://img.shields.io/badge/Solidity-%5E0.8.20-0b1220?style=flat-square" alt="Solidity" />
   <img src="https://img.shields.io/badge/Solvency%20Floor-150%25-16a34a?style=flat-square" alt="150% Solvency" />
-  <img src="https://img.shields.io/badge/Oracles-FlightAware%20%2B%20AviationStack-0284c7?style=flat-square" alt="Dual Oracles" />
 </p>
 
 <p align="center">
