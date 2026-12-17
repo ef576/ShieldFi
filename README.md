@@ -7,8 +7,7 @@
 <p align="center">
   <strong>INSURANCE. ON CHAIN. FOR YOU.</strong><br />
   <em>Protection. Powered by Trust.</em><br />
-  <a href="https://shieldfiinsurance.netlify.app">Live Prototype</a> ·
-  <a href="https://github.com/ef576/ShieldFi">GitHub Repo</a> ·
+  <a href="https://shieldfiinsurance.netlify.app">Live App</a> ·
   <a href="https://app.aragon.org/dao/ethereum-sepolia/0xeAB88853640c816e9FE5b7E01020167AFBb51402">Aragon DAO (Sepolia)</a> ·
   <a href="https://sepolia.etherscan.io/address/0xeAB88853640c816e9FE5b7E01020167AFBb51402">Sepolia Etherscan</a>
 </p>
@@ -36,7 +35,7 @@
 * **Dual-API Oracle Verification:** Requires consensus from both **FlightAware** and **AviationStack** (`PAYOUT_THRESHOLD_MINUTES = 120`) before releasing payouts. If one feed confirms 120+ minutes and the other reports under 120 minutes, the contract withholds settlement to block false positives.
 * **Interactive Web3 Dashboard (`web/`):** Built in zero-dependency HTML, CSS, and JavaScript. Quotes, policy lifecycles, dual-oracle settlement checks, and LP solvency rules run interactively in the browser (`localStorage`) for instant testing, while the MetaMask button (`EIP-6963` / `window.ethereum`) connects your wallet and verifies the Ethereum Sepolia network.
 
-## Starter Demo State (`web/`)
+## Protocol Parameters & Live Demo
 
 | Metric | Starter Value | Notes |
 | :--- | :--- | :--- |
@@ -79,7 +78,7 @@ ShieldFi/
 └── netlify.toml                # Zero-config Netlify publish = "web"
 ```
 
-## Team (VSE Prague · Group 2)
+## Contributors
 
 * **Ethan:** Project Lead & Protocol Architecture
 * **Long:** Smart Contracts & Solidity Lead
