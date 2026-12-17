@@ -1,7 +1,7 @@
 (() => {
   const ETH_USD = 2500;
   const DAO_FEE_RATE = 0.08; // 8% protocol fee to Aragon DAO
-  const STORAGE_KEY = "shieldfi_demo_state_v1";
+  const STORAGE_KEY = "shieldfi_demo_state_v2";
   const SEPOLIA_CHAIN_ID = "0xaa36a7";
 
   const ROUTE_RISK = {
@@ -30,9 +30,9 @@
 
   function defaultState() {
     return {
-      poolLiquidity: 12.5,
-      daoFeesCollected: 0.184,
-      userLpBalance: 0.5,
+      poolLiquidity: 0.875,
+      daoFeesCollected: 0.014,
+      userLpBalance: 0.25,
       nextPolicyId: 4,
       policies: [
         {
