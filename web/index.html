@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShieldFi | Parametric Flight Delay Insurance</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="#" class="brand" data-nav="home">
+          <img src="logo.png" alt="ShieldFi logo" class="brand-logo-img" />
+          <span class="brand-name">ShieldFi</span>
+        </a>
+
+        <nav class="nav-links" role="tablist" aria-label="Main navigation">
+          <button class="tab-btn active" data-tab="home" role="tab" aria-selected="true">Home</button>
+          <button class="tab-btn" data-tab="coverage" role="tab" aria-selected="false">Coverage</button>
+          <button class="tab-btn" data-tab="oracle" role="tab" aria-selected="false">Oracle Simulator</button>
+          <button class="tab-btn" data-tab="pool" role="tab" aria-selected="false">Pool &amp; Revenue</button>
+          <button class="tab-btn" data-tab="team" role="tab" aria-selected="false">About the Team</button>
+        </nav>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="resetDemoBtn" class="btn-ghost" title="Reset demo policies and pool state">Reset Demo</button>
+        <button id="connectWalletBtn" class="btn-primary">Connect MetaMask</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 0: HOME -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="home-hero">
+        <div class="home-hero-copy">
+          <div class="eyebrow">INSURANCE. ON CHAIN. FOR YOU.</div>
+          <h1>Real Protection.<br />Built on Blockchain.</h1>
+          <p class="hero-subtitle">
+            Protection. Powered by Trust. Parametric flight delay coverage on Ethereum Sepolia with 150% pool solvency and automated payouts in under 30 seconds.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary btn-lg" data-nav="coverage">Get Coverage</button>
+            <button type="button" class="btn-outline btn-lg" data-nav="oracle">Test Oracle Simulator</button>
+          </div>
+        </div>
+        <div class="home-hero-visual">
+          <img src="brand-banner.jpg" alt="ShieldFi Decentralized Insurance DAO Brand Overview" class="hero-banner-img" />
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-num">01</div>
+          <h3>Smart Contracts</h3>
+          <p>ShieldFiPolicy.sol holds premiums in escrow and executes payouts automatically without human adjusters.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">02</div>
+          <h3>Community Governance</h3>
+          <p>SFIP token holders vote on protocol fees, approved flight routes, and treasury allocations.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">03</div>
+          <h3>Secure Funding</h3>
+          <p>Every policy is backed by a strict 150% minimum solvency ratio enforced on chain.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">04</div>
+          <h3>Fast Payouts</h3>
+          <p>Dual-API verification from FlightAware and AviationStack settles 120+ minute delays in under 30 seconds.</p>
+        </div>
+      </div>
+
+      <div class="section-label">Explore the Protocol</div>
+      <div class="nav-cards-grid">
+        <button type="button" class="nav-card" data-nav="coverage">
+          <div class="nav-card-top">
+            <strong>Coverage</strong>
+            <span>→</span>
+          </div>
+          <p>Quote a flight route, pick your payout tier, and mint a parametric policy in seconds.</p>
+          <span class="nav-card-cta">Get a Quote</span>
+        </button>
+
+        <button type="button" class="nav-card" data-nav="oracle">
+          <div class="nav-card-top">
+            <strong>Oracle Simulator</strong>
+            <span>→</span>
+          </div>
+          <p>Test how dual-API consensus verifies 120+ minute delays and blocks mismatched feeds.</p>
+          <span class="nav-card-cta">Run Simulation</span>
+        </button>
+
+        <button type="button" class="nav-card" data-nav="pool">
+          <div class="nav-card-top">
+            <strong>Pool &amp; Revenue</strong>
+            <span>→</span>
+          </div>
+          <p>Stake ETH into the underwriting pool, track the 92% LP / 8% DAO split, and monitor solvency.</p>
+          <span class="nav-card-cta">View Pool</span>
+        </button>
+
+        <button type="button" class="nav-card" data-nav="team">
+          <div class="nav-card-top">
+            <strong>About the Team</strong>
+            <span>→</span>
+          </div>
+          <p>Meet VSE Prague Group 2, review our Sepolia benchmarks, and explore the Layer-2 roadmap.</p>
+          <span class="nav-card-cta">Meet the Team</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SHARED METRICS STRIP (Shown on Coverage, Oracle Simulator, Pool & Revenue) -->
+    <div id="protocolOverview" class="hidden">
+      <div class="page-head">
+        <div>
+          <h1 id="overviewTitle">Flight Delay Coverage</h1>
+          <p class="page-subtitle" id="overviewSubtitle">120+ minute delay protection backed by a 150% solvency pool and dual-API consensus.</p>
+        </div>
+      </div>
+
+      <section class="metrics-strip" aria-label="Protocol Metrics">
+        <div class="metric-cell">
+          <div class="metric-label">Pool Liquidity</div>
+          <div class="metric-value" id="metricLiquidity">12.500 ETH</div>
+          <div class="metric-sub" id="metricLiquidityUsd">~$31,250 reserves</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Active Exposure</div>
+          <div class="metric-value" id="metricExposure">0.35 ETH</div>
+          <div class="metric-sub" id="metricPoliciesCount">2 active policies</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Solvency Ratio</div>
+          <div class="metric-value solvency-ok" id="metricSolvency">3571.4%</div>
+          <div class="metric-sub">150.0% minimum floor</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">DAO Revenue (8% Fee)</div>
+          <div class="metric-value" id="metricDaoFees">0.1840 ETH</div>
+          <div class="metric-sub">92% routed to LPs</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 1: COVERAGE -->
+    <section id="tab-coverage" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>Get a Policy Quote</h2>
+            <span class="meta-label">120+ min delay trigger</span>
+          </div>
+
+          <form id="quoteForm" class="form-stack">
+            <div class="form-group">
+              <label for="flightSelect">Flight Route</label>
+              <select id="flightSelect">
+                <option value="OK191">OK191 · Prague (PRG) → London (LHR) · 12% delay risk</option>
+                <option value="LH1397">LH1397 · Prague (PRG) → Frankfurt (FRA) · 9% delay risk</option>
+                <option value="AF1383">AF1383 · Prague (PRG) → Paris (CDG) · 14% delay risk</option>
+                <option value="KL1356">KL1356 · Prague (PRG) → Amsterdam (AMS) · 11% delay risk</option>
+                <option value="BA855">BA855 · Prague (PRG) → London (LHR) · 15% delay risk</option>
+                <option value="CUSTOM">Custom Flight Number</option>
+              </select>
+            </div>
+
+            <div class="form-group hidden" id="customFlightGroup">
+              <label for="customFlightInput">Flight Code (e.g. OS708)</label>
+              <input type="text" id="customFlightInput" placeholder="e.g. OS708" maxlength="10" />
+              <span class="field-error hidden" id="customFlightError">Enter a valid flight code (e.g. OS708 or LH1397).</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="departureDate">Departure Date</label>
+                <input type="date" id="departureDate" required />
+              </div>
+              <div class="form-group">
+                <label for="coverageTier">Payout Amount</label>
+                <select id="coverageTier">
+                  <option value="0.05">0.05 ETH (~$125)</option>
+                  <option value="0.10" selected>0.10 ETH (~$250)</option>
+                  <option value="0.25">0.25 ETH (~$625)</option>
+                  <option value="0.50">0.50 ETH (~$1,250)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="quote-box">
+              <div class="quote-row">
+                <span>Historical delay probability</span>
+                <strong id="qDelayProb">12.0%</strong>
+              </div>
+              <div class="quote-row">
+                <span>Expected payout cost</span>
+                <strong id="qExpectedCost">0.0120 ETH</strong>
+              </div>
+              <div class="quote-row">
+                <span>Protocol fee (8% to Aragon DAO)</span>
+                <strong id="qDaoFee">0.0012 ETH</strong>
+              </div>
+              <div class="quote-row">
+                <span>LP pool share (92% to stakers)</span>
+                <strong id="qLpShare">0.0138 ETH</strong>
+              </div>
+              <div class="quote-divider"></div>
+              <div class="quote-row total">
+                <span>Total Premium</span>
+                <strong id="qTotalPremium">0.0150 ETH (~$37.50)</strong>
+              </div>
+              <div class="solvency-banner fail hidden" id="qSolvencyCheck">
+                Insufficient pool reserves: post-purchase solvency is below 150%.
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full" id="buyPolicyBtn">
+              Purchase Policy
+            </button>
+
+            <p class="muted-text small">
+              Why not credit card insurance? Cards require 6 to 12 hour delays, receipts, and weeks of claims. ShieldFi pays instant cash at 120 minutes, no paperwork. (Sepolia ETH MVP; Phase 2 settles in USDC on Arbitrum and Optimism).
+            </p>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Policies</h2>
+            <span class="meta-label" id="policyCountBadge">3 Policies</span>
+          </div>
+          <div id="policiesList" class="policy-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DUAL-ORACLE SIMULATOR -->
+    <section id="tab-oracle" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>Delay Verification Simulator</h2>
+            <span class="meta-label">Dual-API consensus</span>
+          </div>
+          <p class="muted-text">
+            Test how ShieldFiPolicy.sol settles claims without human adjusters. Both FlightAware and AviationStack must confirm a delay of 120 minutes or more before funds release.
+          </p>
+
+          <div class="form-stack">
+            <div class="form-group">
+              <label for="simPolicySelect">Active Policy</label>
+              <select id="simPolicySelect"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="delaySlider">
+                Simulated Delay: <strong id="delayValueLabel">145 minutes</strong>
+              </label>
+              <input type="range" id="delaySlider" min="0" max="300" step="5" value="145" />
+              <div class="preset-row">
+                <button type="button" class="btn-chip" data-delay="35">35m (No payout)</button>
+                <button type="button" class="btn-chip" data-delay="125">125m (Qualifies)</button>
+                <button type="button" class="btn-chip" data-delay="210">210m (Severe)</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="simulateMismatch" />
+                Simulate oracle mismatch (AviationStack reports 40m to test accuracy guard)
+              </label>
+            </div>
+
+            <button type="button" id="runOracleBtn" class="btn-primary btn-full">
+              Run Verification &amp; Settle
+            </button>
+
+            <p class="muted-text small">
+              Phase 1 blocks mismatched feeds to protect pool solvency. Phase 2 adds a 3rd tie-breaker feed (AeroDataBox) and a 24-hour DAO dispute window.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Settlement Pipeline</h2>
+            <span class="meta-label" id="settlementTimer">Target: &lt; 30s</span>
+          </div>
+
+          <div class="pipeline" id="oraclePipeline">
+            <div class="pipe-step" id="stepFlightAware">
+              <div class="pipe-icon">1</div>
+              <div class="pipe-body">
+                <div class="pipe-title">FlightAware API Oracle</div>
+                <div class="pipe-desc" id="descFlightAware">Waiting for simulation</div>
+              </div>
+              <div class="pipe-status" id="statusFlightAware">Idle</div>
+            </div>
+
+            <div class="pipe-step" id="stepAviationStack">
+              <div class="pipe-icon">2</div>
+              <div class="pipe-body">
+                <div class="pipe-title">AviationStack API Oracle</div>
+                <div class="pipe-desc" id="descAviationStack">Waiting for simulation</div>
+              </div>
+              <div class="pipe-status" id="statusAviationStack">Idle</div>
+            </div>
+
+            <div class="pipe-step" id="stepConsensus">
+              <div class="pipe-icon">3</div>
+              <div class="pipe-body">
+                <div class="pipe-title">Dual-API Consensus Check</div>
+                <div class="pipe-desc" id="descConsensus">Requires both feeds &gt;= 120 minutes</div>
+              </div>
+              <div class="pipe-status" id="statusConsensus">Idle</div>
+            </div>
+
+            <div class="pipe-step" id="stepPayout">
+              <div class="pipe-icon">4</div>
+              <div class="pipe-body">
+                <div class="pipe-title">ShieldFiPolicy.sol Payout</div>
+                <div class="pipe-desc" id="descPayout">Automatic wallet transfer on Sepolia</div>
+              </div>
+              <div class="pipe-status" id="statusPayout">Idle</div>
+            </div>
+          </div>
+
+          <div id="txLogBox" class="tx-log hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIQUIDITY POOL & REVENUE MODEL -->
+    <section id="tab-pool" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>Underwriting Pool</h2>
+            <span class="meta-label">Est. 14.2% APY</span>
+          </div>
+
+          <div class="pool-stats-mini">
+            <div>
+              <span>Your Staked Balance</span>
+              <strong id="userLpBalance">0.500 ETH</strong>
+            </div>
+            <div>
+              <span>Pool Share</span>
+              <strong id="userLpShare">4.00%</strong>
+            </div>
+            <div>
+              <span>Max Withdrawable</span>
+              <strong id="maxWithdrawableEth">0.500 ETH</strong>
+            </div>
+            <div>
+              <span>Underwriting Capacity</span>
+              <strong id="remainingCapacityEth">7.98 ETH</strong>
+            </div>
+          </div>
+
+          <div class="form-stack">
+            <div class="form-group">
+              <label for="lpAmountInput">Amount (ETH)</label>
+              <input type="number" id="lpAmountInput" min="0.01" step="0.05" value="0.25" />
+            </div>
+            <div class="btn-row">
+              <button type="button" id="stakeLpBtn" class="btn-primary">Stake Liquidity</button>
+              <button type="button" id="withdrawLpBtn" class="btn-outline">Withdraw</button>
+            </div>
+            <p class="muted-text small" id="lpFeedback">
+              Withdrawals are blocked if they would push pool solvency below 150%. Phase 2 upgrades LP accounting to ERC-4626 shares and caps per-airport exposure to prevent single-storm correlated losses.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Revenue &amp; Tokenomics</h2>
+            <span class="meta-label">SFIP Governance</span>
+          </div>
+
+          <div class="revenue-list">
+            <div class="revenue-item">
+              <div class="rev-badge">1</div>
+              <div>
+                <strong>8% Protocol Fee to Aragon DAO</strong>
+                <p>Every policy routes 8% of the premium to the DAO treasury. Automated smart contracts replace adjusters, keeping overhead far below the 30% to 40% charged by traditional insurers.</p>
+              </div>
+            </div>
+            <div class="revenue-item">
+              <div class="rev-badge">2</div>
+              <div>
+                <strong>Actuarial Spread (92% to LPs)</strong>
+                <p>Premiums are priced above historical route delay probabilities. Over time, on-time flights leave unspent premiums in the pool as yield for liquidity providers.</p>
+              </div>
+            </div>
+            <div class="revenue-item">
+              <div class="rev-badge">3</div>
+              <div>
+                <strong>Idle Reserve Yield on L2</strong>
+                <p>Excess reserves above the 150% solvency floor can earn base interest in low-risk Arbitrum or Optimism lending markets while policies are active.</p>
+              </div>
+            </div>
+            <div class="revenue-item">
+              <div class="rev-badge">4</div>
+              <div>
+                <strong>SFIP DAO Governance</strong>
+                <p>SFIP token holders on Sepolia vote on fee splits, supported routes, and treasury allocations via the DAO.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dao-footer">
+            <div>
+              <div class="dao-label">Governance Model</div>
+              <code>SFIP Token · Sepolia DAO Architecture</code>
+            </div>
+            <span class="meta-label">On-chain voting for fees &amp; routes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ABOUT THE TEAM -->
+    <section id="tab-team" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h1>About ShieldFi DAO</h1>
+          <p class="page-subtitle">Protection. Powered by Trust. VSE Prague Bitcoin &amp; Blockchain Group 2 final project.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>VSE Prague · Group 2 Team</h2>
+            <span class="meta-label">Bitcoin &amp; Blockchain</span>
+          </div>
+
+          <div class="revenue-list">
+            <div class="revenue-item">
+              <div class="rev-badge">E</div>
+              <div>
+                <strong>Ethan · Project Lead &amp; Protocol Architecture</strong>
+                <p>Leads project milestones, defines parametric flight trigger logic, and manages DAO governance architecture on Ethereum Sepolia.</p>
+              </div>
+            </div>
+            <div class="revenue-item">
+              <div class="rev-badge">L</div>
+              <div>
+                <strong>Long · Smart Contracts &amp; Solidity Lead</strong>
+                <p>Builds automated policy escrow contracts (ShieldFiPolicy.sol), 150% solvency guards, payout trigger functions, and Sepolia tests.</p>
+              </div>
+            </div>
+            <div class="revenue-item">
+              <div class="rev-badge">H</div>
+              <div>
+                <strong>Huy · Oracle &amp; Data Integration</strong>
+                <p>Connects external flight status APIs (FlightAware and AviationStack) to Chainlink testnet oracle feeds for independent verification.</p>
+              </div>
+            </div>
+            <div class="revenue-item">
+              <div class="rev-badge">A</div>
+              <div>
+                <strong>Alisher · Frontend &amp; Web3 Interface</strong>
+                <p>Develops the Netlify web dashboard, MetaMask wallet connection, and real-time claim simulator interface.</p>
+              </div>
+            </div>
+            <div class="revenue-item">
+              <div class="rev-badge">V</div>
+              <div>
+                <strong>Volkan · Risk Modeling &amp; Tokenomics</strong>
+                <p>Designs actuarial pricing models, the 92% LP / 8% DAO fee split, and liquidity pool staking incentives.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Benchmarks &amp; Roadmap</h2>
+            <span class="meta-label">Protection. Powered by Trust.</span>
+          </div>
+
+          <div class="quote-box" style="margin-bottom: 18px;">
+            <div class="quote-row">
+              <span>Payout Speed Target</span>
+              <strong>&lt; 30 seconds (vs. 3 to 6 weeks)</strong>
+            </div>
+            <div class="quote-row">
+              <span>Oracle Trigger Accuracy</span>
+              <strong>100% (Dual-API consensus)</strong>
+            </div>
+            <div class="quote-row">
+              <span>Target Transaction Cost</span>
+              <strong>&lt; $1.00 on L2 rollups</strong>
+            </div>
+            <div class="quote-row">
+              <span>Minimum Pool Solvency</span>
+              <strong>150% reserve-to-exposure</strong>
+            </div>
+          </div>
+
+          <div class="revenue-list">
+            <div class="revenue-item">
+              <div class="rev-badge">1</div>
+              <div>
+                <strong>Phase 1 · Sepolia Testnet Launch</strong>
+                <p>Interactive Web3 dashboard, ShieldFiPolicy.sol escrow contract, dual-API flight oracle verification, and 150% pool solvency enforcement.</p>
+              </div>
+            </div>
+            <div class="revenue-item">
+              <div class="rev-badge">2</div>
+              <div>
+                <strong>Phase 2 · Layer-2 &amp; Commercial Feeds</strong>
+                <p>Arbitrum and Optimism deployment for sub-$1 gas fees, live commercial flight APIs, partner checkout integrations, and open liquidity pools.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>ShieldFi DAO · Protection. Powered by Trust.</span>
+      <span>Ethan, Long, Huy, Alisher, Volkan</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
