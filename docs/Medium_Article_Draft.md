@@ -8,7 +8,7 @@ Why pay for parametric coverage when premium credit cards include travel protect
 
 You can test the live interactive prototype, inspect our smart contract, and view our on-chain governance DAO using the links below:
 
-* **Live Interactive Prototype (Netlify):** [INSERT_NETLIFY_URL]
+* **Live Interactive Prototype (Netlify):** https://shieldfiinsurance.netlify.app
 * **Smart Contract & Source Code (GitHub):** https://github.com/ef576/ShieldFi
 * **Governance Model:** ShieldFi DAO (SFIP token governance architecture on Ethereum Sepolia)
 

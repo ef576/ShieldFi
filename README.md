@@ -6,7 +6,8 @@
 
 <p align="center">
   <strong>INSURANCE. ON CHAIN. FOR YOU.</strong><br />
-  <em>Protection. Powered by Trust.</em>
+  <em>Protection. Powered by Trust.</em><br />
+  <a href="https://shieldfiinsurance.netlify.app">Live Prototype (shieldfiinsurance.netlify.app)</a>
 </p>
 
 <p align="center">
