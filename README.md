@@ -71,8 +71,8 @@ ShieldFi/
 
 ## Team (VSE Prague · Group 2)
 
-* **Ethan** — Project Lead & Protocol Architecture
-* **Long** — Smart Contracts & Solidity Lead
-* **Huy** — Oracle & Data Integration
-* **Alisher** — Frontend & Web3 Interface
-* **Volkan** — Risk Modeling & Tokenomics
+* **Ethan:** Project Lead & Protocol Architecture
+* **Long:** Smart Contracts & Solidity Lead
+* **Huy:** Oracle & Data Integration
+* **Alisher:** Frontend & Web3 Interface
+* **Volkan:** Risk Modeling & Tokenomics
