@@ -7,7 +7,9 @@
 <p align="center">
   <strong>INSURANCE. ON CHAIN. FOR YOU.</strong><br />
   <em>Protection. Powered by Trust.</em><br />
-  <a href="https://shieldfiinsurance.netlify.app">Live Prototype (shieldfiinsurance.netlify.app)</a>
+  <a href="https://shieldfiinsurance.netlify.app">Live Prototype</a> ·
+  <a href="https://app.aragon.org/dao/ethereum-sepolia/0xeAB88853640c816e9FE5b7E01020167AFBb51402">Aragon DAO (Sepolia)</a> ·
+  <a href="https://sepolia.etherscan.io/address/0xeAB88853640c816e9FE5b7E01020167AFBb51402">Sepolia Etherscan</a>
 </p>
 
 <p align="center">

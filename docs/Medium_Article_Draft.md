@@ -10,7 +10,8 @@ You can test the live interactive prototype, inspect our smart contract, and vie
 
 * **Live Interactive Prototype (Netlify):** https://shieldfiinsurance.netlify.app
 * **Smart Contract & Source Code (GitHub):** https://github.com/ef576/ShieldFi
-* **Governance Model:** ShieldFi DAO (SFIP token governance architecture on Ethereum Sepolia)
+* **Aragon Governance DAO (Sepolia, SFIP Token):** https://app.aragon.org/dao/ethereum-sepolia/0xeAB88853640c816e9FE5b7E01020167AFBb51402
+* **Sepolia Etherscan (DAO Contract):** https://sepolia.etherscan.io/address/0xeAB88853640c816e9FE5b7E01020167AFBb51402
 
 ## How ShieldFi Works Under the Hood
 
