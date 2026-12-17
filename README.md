@@ -79,14 +79,6 @@ ShieldFi/
 └── netlify.toml                # Zero-config Netlify publish = "web"
 ```
 
-## Deploy to Netlify (10 Seconds)
-
-1. Go to [app.netlify.com/drop](https://app.netlify.com/drop) and drag this repository folder onto the page (Netlify reads `netlify.toml` and publishes `web/` automatically), **or** connect `ef576/ShieldFi` in your Netlify dashboard.
-2. To preview locally:
-   ```bash
-   python3 -m http.server 8765 --bind 127.0.0.1 -d web
-   ```
-
 ## Team (VSE Prague · Group 2)
 
 * **Ethan:** Project Lead & Protocol Architecture
