@@ -54,7 +54,7 @@
 | **Actuarial Spread** | `payout * (riskProb + 0.03)` | Keeps expected value positive across on-time flights |
 | **Phase 2 L2 Yield** | Arbitrum / Optimism reserves | Idle collateral above 150% earns base DeFi / T-bill yield |
 
-## Phase 2 MVP Tradeoffs
+## Roadmap & Production Upgrades
 
 * **On-Chain Quote Signing:** The Phase 1 dashboard calculates actuarial premiums locally in `web/app.js`. Phase 2 moves quote authorization to EIP-712 signed quotes verified directly on-chain by `ShieldFiPolicy.sol`.
 * **ERC-4626 USDC Vault Shares on L2:** Phase 1 tracks ETH liquidity balances in the contract and browser demo. Phase 2 upgrades LP accounting to ERC-4626 USDC vault shares on Arbitrum or Optimism for stablecoin payouts and sub-$1 gas fees.
