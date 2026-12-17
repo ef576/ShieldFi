@@ -94,6 +94,13 @@
   const toMicro = (eth) => Math.round(eth * 1e6);
   const meetsSolvency = (liq, exp) => exp <= 0 || toMicro(liq) * 10000 >= toMicro(exp) * 15000;
 
+  function formatLocalDate(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
   function saveState() {
     try {
       const persist = {
@@ -259,6 +266,7 @@
 
     list.querySelectorAll("[data-sim-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (isSimulating) return;
         $("simPolicySelect").value = btn.dataset.simId;
         switchTab("oracle");
       });
@@ -327,12 +335,14 @@
       flight = customVal;
     }
 
-    const todayStr = new Date().toISOString().split("T")[0];
+    const todayStr = formatLocalDate();
     const date = $("departureDate").value;
     if (!date || date < todayStr) {
+      $("departureDateError").classList.remove("hidden");
       $("departureDate").focus();
       return;
     }
+    $("departureDateError").classList.add("hidden");
 
     state.poolLiquidity = roundEth(state.poolLiquidity + quote.lpShare);
     state.daoFeesCollected = roundEth(state.daoFeesCollected + quote.daoFee);
@@ -462,18 +472,21 @@
         updateQuote();
         renderPolicies();
       } else {
+        const hasMismatch = faOk !== asOk;
         setStep(
           "stepConsensus",
           "fail",
           "Blocked",
-          mismatch ? "Oracle mismatch detected: payout blocked to prevent false positive" : "Delay under 120m threshold: no payout triggered"
+          hasMismatch
+            ? "Oracle mismatch detected: payout blocked to prevent false positive"
+            : "Delay under 120m threshold: no payout triggered"
         );
         setStep("stepPayout", "fail", "Skipped", "Funds remain safely locked in liquidity pool");
 
         txBox.className = "tx-log warn";
-        txBox.textContent = mismatch
+        txBox.textContent = hasMismatch
           ? `Dual-Oracle Guard Triggered: FlightAware (${faDelay}m) vs AviationStack (${asDelay}m). Zero false-positive payouts.`
-          : `No Payout: Delay (${faDelay}m) is below the 120-minute parametric threshold.`;
+          : `No Payout: Reported delay (${faDelay}m FlightAware, ${asDelay}m AviationStack) is below the 120-minute parametric threshold.`;
         txBox.classList.remove("hidden");
       }
     } finally {
@@ -486,7 +499,11 @@
   // Liquidity Pool Staking & Withdrawals
   $("stakeLpBtn").addEventListener("click", () => {
     const amt = parseFloat($("lpAmountInput").value);
-    if (isNaN(amt) || amt <= 0) return;
+    if (isNaN(amt) || amt <= 0) {
+      $("lpFeedback").textContent = "Enter a positive ETH amount greater than 0 to stake.";
+      $("lpAmountInput").focus();
+      return;
+    }
     state.poolLiquidity = roundEth(state.poolLiquidity + amt);
     state.userLpBalance = roundEth(state.userLpBalance + amt);
     $("lpFeedback").textContent = `Staked ${amt.toFixed(3)} ETH into the underwriting pool.`;
@@ -497,7 +514,11 @@
 
   $("withdrawLpBtn").addEventListener("click", () => {
     const amt = parseFloat($("lpAmountInput").value);
-    if (isNaN(amt) || amt <= 0) return;
+    if (isNaN(amt) || amt <= 0) {
+      $("lpFeedback").textContent = "Enter a positive ETH amount greater than 0 to withdraw.";
+      $("lpAmountInput").focus();
+      return;
+    }
 
     const maxAllowed = Math.min(state.userLpBalance, state.poolLiquidity);
     if (amt > maxAllowed) {
@@ -539,6 +560,7 @@
 
   // EIP-6963 + window.ethereum provider detection
   let detectedProviders = [];
+  const boundProviders = new WeakSet();
   window.addEventListener("eip6963:announceProvider", (event) => {
     detectedProviders.push(event.detail);
   });
@@ -582,7 +604,8 @@
       state.isSepolia = chainId === SEPOLIA_CHAIN_ID;
       updateWalletButton();
 
-      if (provider.on) {
+      if (provider.on && !boundProviders.has(provider)) {
+        boundProviders.add(provider);
         provider.on("accountsChanged", (accs) => {
           state.walletAddress = accs[0] || null;
           updateWalletButton();
@@ -598,10 +621,15 @@
   });
 
   // Init
-  const today = new Date().toISOString().split("T")[0];
-  const defaultDate = new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0];
+  const today = formatLocalDate();
+  const futureDate = new Date();
+  futureDate.setDate(futureDate.getDate() + 3);
+  const defaultDate = formatLocalDate(futureDate);
   $("departureDate").min = today;
   $("departureDate").value = defaultDate;
+  $("departureDate").addEventListener("input", () => {
+    $("departureDateError").classList.add("hidden");
+  });
   updateMetrics();
   updateQuote();
   renderPolicies();

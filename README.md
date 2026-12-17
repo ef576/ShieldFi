@@ -8,6 +8,7 @@
   <strong>INSURANCE. ON CHAIN. FOR YOU.</strong><br />
   <em>Protection. Powered by Trust.</em><br />
   <a href="https://shieldfiinsurance.netlify.app">Live Prototype</a> ·
+  <a href="https://github.com/ef576/ShieldFi">GitHub Repo</a> ·
   <a href="https://app.aragon.org/dao/ethereum-sepolia/0xeAB88853640c816e9FE5b7E01020167AFBb51402">Aragon DAO (Sepolia)</a> ·
   <a href="https://sepolia.etherscan.io/address/0xeAB88853640c816e9FE5b7E01020167AFBb51402">Sepolia Etherscan</a>
 </p>
@@ -31,18 +32,35 @@
 
 ## Core Architecture
 
-* **Parametric Escrow (`contracts/ShieldFiPolicy.sol`):** Holds policy premiums in smart contract escrow, enforces a strict **150% minimum pool solvency ratio** (`MIN_SOLVENCY_BPS = 15000`), and releases payouts automatically upon dual-oracle consensus.
-* **Dual-API Oracle Verification:** Requires agreement from both **FlightAware** and **AviationStack** (`>= 120` minutes) before releasing funds, blocking mismatched feeds to prevent false positives.
-* **Interactive Web3 Dashboard (`web/`):** Built in zero-dependency HTML, CSS, and JavaScript with instant browser preview mode plus MetaMask (`EIP-6963` / `window.ethereum`) Sepolia support.
+* **Parametric Escrow (`contracts/ShieldFiPolicy.sol`):** Holds policy premiums in smart contract escrow and enforces a **150% minimum pool solvency ratio** (`MIN_SOLVENCY_BPS = 15000`, `BPS_DENOMINATOR = 10000`). Expired policies unlock reserved underwriting exposure 6 hours after departure (`expirePolicy`).
+* **Dual-API Oracle Verification:** Requires consensus from both **FlightAware** and **AviationStack** (`PAYOUT_THRESHOLD_MINUTES = 120`) before releasing payouts. If one feed confirms 120+ minutes and the other reports under 120 minutes, the contract withholds settlement to block false positives.
+* **Interactive Web3 Dashboard (`web/`):** Built in zero-dependency HTML, CSS, and JavaScript. Quotes, policy lifecycles, dual-oracle settlement checks, and LP solvency rules run interactively in the browser (`localStorage`) for instant testing, while the MetaMask button (`EIP-6963` / `window.ethereum`) connects your wallet and verifies the Ethereum Sepolia network.
+
+## Starter Demo State (`web/`)
+
+| Metric | Starter Value | Notes |
+| :--- | :--- | :--- |
+| **Pool Liquidity** | `0.875 ETH` | `~$2,188` reserves at `$2,500/ETH` |
+| **Active Exposure** | `0.35 ETH` | `2 active policies` (`#1 OK191` `0.10 ETH`, `#2 AF1383` `0.25 ETH`; `#3 LH1397` already `PaidOut` at `155m`) |
+| **Solvency Ratio** | `250.0%` | Above the `150.0%` minimum floor (`MIN_SOLVENCY_BPS = 15000`) |
+| **Underwriting Capacity** | `0.23 ETH` | Remaining coverage capacity before reaching `150.0%` solvency |
+| **DAO Revenue (`8%` Fee)** | `0.0140 ETH` | Starter accumulated protocol fee (`PROTOCOL_FEE_BPS = 800`) |
 
 ## Revenue & Tokenomics Model
 
 | Stream | Share / Mechanism | Purpose |
 | :--- | :--- | :--- |
-| **Protocol Fee** | `8%` (`PROTOCOL_FEE_BPS = 800`) | Routed to the ShieldFi DAO treasury on every policy purchase |
+| **Protocol Fee** | `8%` (`PROTOCOL_FEE_BPS = 800` / `BPS_DENOMINATOR = 10000`) | Routed to the Aragon DAO treasury on every policy purchase |
 | **LP Underwriting Pool** | `92%` of premiums | Backs active policies and generates yield for liquidity stakers |
-| **Actuarial Spread** | Route risk + 3% margin | Keeps expected value positive across on-time flights |
+| **Actuarial Spread** | `payout * (riskProb + 0.03)` | Keeps expected value positive across on-time flights |
 | **Phase 2 L2 Yield** | Arbitrum / Optimism reserves | Idle collateral above 150% earns base DeFi / T-bill yield |
+
+## Phase 2 MVP Tradeoffs
+
+* **On-Chain Quote Signing:** The Phase 1 dashboard calculates actuarial premiums locally in `web/app.js`. Phase 2 moves quote authorization to EIP-712 signed quotes verified directly on-chain by `ShieldFiPolicy.sol`.
+* **ERC-4626 USDC Vault Shares on L2:** Phase 1 tracks ETH liquidity balances in the contract and browser demo. Phase 2 upgrades LP accounting to ERC-4626 USDC vault shares on Arbitrum or Optimism for stablecoin payouts and sub-$1 gas fees.
+* **3-of-N Oracle Tie-Breaker:** Phase 1 blocks settlement whenever FlightAware and AviationStack disagree across the 120-minute mark. Phase 2 adds AeroDataBox as a 3rd feed plus a 24-hour DAO dispute window.
+* **Route Diversification Caps:** Phase 1 enforces an aggregate 150% pool solvency floor (`MIN_SOLVENCY_BPS = 15000`). Phase 2 adds per-airport concentration limits (such as 25% max exposure per origin airport) to reduce correlated storm risk.
 
 ## Repository Structure
 
@@ -57,7 +75,7 @@ ShieldFi/
 │   ├── logo.png                # Official ShieldFi icon
 │   └── brand-banner.jpg        # Brand hero banner
 ├── docs/
-│   └── Medium_Article_Draft.md # Project report & investor tradeoff analysis
+│   └── Medium_Article_Draft.md # Project report & Phase 2 tradeoff analysis
 └── netlify.toml                # Zero-config Netlify publish = "web"
 ```
 
